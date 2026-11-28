@@ -7,12 +7,15 @@ project:
   github: https://github.com/thieuquang18/student-data-preprocessing
   toc:
     - file: index.md
-    - title: Các chương thực nghiệm
-      children:
-        - file: 01_EDA_tabular.ipynb
-        - file: 02_preprocessing_tabular.ipynb
-        - file: 03_text_preprocessing.ipynb
-        - file: report.md
+      title: Trang chủ — Đồ án 2
+    - file: 01_EDA_tabular.ipynb
+      title: Phần A — Phân tích khám phá dữ liệu bảng
+    - file: 02_preprocessing_tabular.ipynb
+      title: Phần A — Tiền xử lý dữ liệu bảng và đánh giá định lượng
+    - file: 03_text_preprocessing.ipynb
+      title: Phần B — Tiền xử lý dữ liệu văn bản
+    - file: report.md
+      title: Báo cáo tổng hợp và thảo luận
 
 site:
   template: book-theme
