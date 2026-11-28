@@ -1,20 +1,20 @@
-# Đồ án 2 Tiền xử lý dữ liệu
+# Đồ án 2: Tiền xử lý dữ liệu (Data Preprocessing)
 
-## 📖 Jupyter Book trực tuyến
-LInk : (https://thieuquang18.github.io/student-data-preprocessing/)**
-**[🌐 XEM JUPYTER BOOK TRÊN GITHUB PAGES](https://thieuquang18.github.io/student-data-preprocessing/)**
+## 📖 MyST Jupyter Book
 
-Đồ án được xây dựng bằng **Jupyter Book + MyST Markdown (MyST-NB)**, kết hợp notebook Python, báo cáo, bảng số liệu và biểu đồ thực nghiệm.
+**HCMUS | Khai thác dữ liệu và Ứng dụng**
+
+**Website công khai:** [Xem Jupyter Book](https://thieuquang18.github.io/student-data-preprocessing/index.html)
 
 | Nội dung | Liên kết |
 | --- | --- |
-| Trang chủ | [Mở Jupyter Book](https://thieuquang18.github.io/student-data-preprocessing/) |
-| EDA dữ liệu bảng | [Chương 1](https://thieuquang18.github.io/student-data-preprocessing/01_EDA_tabular.html) |
-| Tiền xử lý dữ liệu bảng | [Chương 2](https://thieuquang18.github.io/student-data-preprocessing/02_preprocessing_tabular.html) |
-| Tiền xử lý văn bản | [Chương 3](https://thieuquang18.github.io/student-data-preprocessing/03_text_preprocessing.html) |
-| Báo cáo tổng hợp | [Đọc báo cáo](https://thieuquang18.github.io/student-data-preprocessing/report.html) |
+| Trang chủ | [Mở trang chủ](https://thieuquang18.github.io/student-data-preprocessing/index.html) |
+| Phần A - EDA dữ liệu bảng | [Xem chương](https://thieuquang18.github.io/student-data-preprocessing/eda-tabular/) |
+| Phần A - Tiền xử lý dữ liệu bảng | [Xem chương](https://thieuquang18.github.io/student-data-preprocessing/preprocessing-tabular/) |
+| Phần B - Tiền xử lý văn bản | [Xem chương](https://thieuquang18.github.io/student-data-preprocessing/text-preprocessing/) |
+| Báo cáo tổng hợp | [Xem báo cáo](https://thieuquang18.github.io/student-data-preprocessing/report/) |
 
-Website được build và triển khai tự động bằng GitHub Actions khi cập nhật nhánh `main`.
+Website sử dụng **MyST Document Engine** và được triển khai qua GitHub Actions.
 
 **MSSV:** 24127114    **Họ và tên:** THIỀU QUANG.
 
@@ -56,7 +56,7 @@ Nếu Kaggle yêu cầu đăng nhập, đăng nhập theo hướng dẫn chính 
 
 ```text
 book/
-  _config.yml, _toc.yml, index.md, report.md
+  myst.yml, index.md, report.md
   01_EDA_tabular.ipynb
   02_preprocessing_tabular.ipynb
   03_text_preprocessing.ipynb
@@ -67,7 +67,7 @@ data/raw/             # không đưa vào GitHub
 data/processed/       # chi dua provenance.json len GitHub
 ```
 
-Các file `.ipynb` trong `book/` là nguồn trực tiếp của nội dung và kết quả. Một số file `.py` cùng tên được giữ làm bản tham khảo cũ; chúng không được dùng để tạo hoặc ghi đè notebook.
+Các file `.ipynb` trong `book/` là nguồn trực tiếp của nội dung và kết quả. Các notebook `.ipynb` là nguồn chính của chương và kết quả thực nghiệm.
 
 ## Đối chiếu rubric
 
