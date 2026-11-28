@@ -38,6 +38,9 @@ jobs:
         working-directory: book
         run: myst build --html
 
+      - name: Fix MyST navigation on GitHub Pages
+        run: node scripts/fix_myst_nav.cjs book/_build/html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
