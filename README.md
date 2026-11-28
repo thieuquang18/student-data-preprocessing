@@ -5,7 +5,7 @@
 **HCMUS | Khai thác dữ liệu và Ứng dụng**
 
 **Website công khai:** [Xem Jupyter Book](https://thieuquang18.github.io/student-data-preprocessing/index.html)
-
+(https://thieuquang18.github.io/student-data-preprocessing/index.html)
 | Nội dung | Liên kết |
 | --- | --- |
 | Trang chủ | [Mở trang chủ](https://thieuquang18.github.io/student-data-preprocessing/index.html) |
