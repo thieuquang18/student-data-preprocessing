@@ -37,6 +37,9 @@ jobs:
       - name: Fix MyST navigation
         run: node scripts/fix_myst_nav.cjs book/_build/html
 
+      - name: Enable inline header search
+        run: node scripts/inline_search.cjs book/_build/html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
