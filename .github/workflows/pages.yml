@@ -1,4 +1,4 @@
-name: Publish Jupyter Book
+name: Publish MyST Jupyter Book
 
 on:
   push:
@@ -16,22 +16,33 @@ concurrency:
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+
+    env:
+      BASE_URL: /student-data-preprocessing
+
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.11'
-      - name: Install book builder
-        run: python -m pip install 'jupyter-book==1.0.4.post1'
-      - name: Build Jupyter Book from committed notebooks
-        run: jupyter-book build book/
+          node-version: "22"
+
+      - name: Install MyST
+        run: npm install --global mystmd@1.12.0
+
+      - name: Build MyST Jupyter Book
+        working-directory: book
+        run: myst build --html
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: book/_build/html
+
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,23 @@
+version: 1
+
+project:
+  title: Thiều Quang — Jupyter Book
+  subtitle: HCMUS | Khai thác dữ liệu và Ứng dụng
+  description: Đồ án cá nhân tiền xử lý dữ liệu bảng và văn bản
+  github: https://github.com/thieuquang18/student-data-preprocessing
+  toc:
+    - file: index.md
+    - title: Thiều Quang — Đồ án 2
+      children:
+        - file: 01_EDA_tabular.ipynb
+        - file: 02_preprocessing_tabular.ipynb
+        - file: 03_text_preprocessing.ipynb
+    - file: report.md
+
+site:
+  template: book-theme
+  options:
+    logo_text: Thiều Quang
+  nav:
+    - title: GitHub
+      url: https://github.com/thieuquang18/student-data-preprocessing
