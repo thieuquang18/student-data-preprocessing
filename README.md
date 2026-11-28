@@ -31,18 +31,16 @@ Lưu ý: Kaggle là nơi tái phân phối dữ liệu; mô tả nguồn **khôn
 
 ## Cài đặt và chạy
 
-Yêu cầu Python 3.11 hoặc 3.12, bộ nhớ khuyến nghị từ 8 GB, Internet để tải dữ liệu và tài nguyên NLTK. Không đưa tệp thô lên GitHub.
+Yêu cầu Python 3.13 hoặc 3.14, bộ nhớ khuyến nghị từ 8 GB, Internet để tải dữ liệu và tài nguyên NLTK. Không đưa tệp thô lên GitHub.
 
-**Windows PowerShell - Python 3.11 he thong:**
+**Windows PowerShell - Python 3.13 he thong:**
 
 ```powershell
 cd D:\24127114_PreprocessingData
-py -3.11 -m pip install -r requirements.txt
-py -3.11 scripts/build_notebooks.py
+py -3.13 -m pip install -r requirements.txt
+py -3.13 scripts/build_notebooks.py
 ```
 
-Notebook da co output nen khong can chay lai. GitHub Pages
-build Jupyter Book voi `execute_notebooks: off`.
 
 **Nguồn nội dung của cuốn book là ba notebook `.ipynb`.** Script `scripts/build_notebooks.py` chỉ kiểm tra cấu trúc và cú pháp ô code, không ghi đè notebook hay xóa output. Khi chi sua Markdown, khong can chay lai mo hinh. Để tránh lỗi dọn tài nguyên `joblib/loky` trên Windows, các phép CV nhiều lần hiện dùng `n_jobs=1` và có thể chạy chậm hơn.
 
