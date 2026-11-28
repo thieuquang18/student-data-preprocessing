@@ -7,7 +7,7 @@ project:
   github: https://github.com/thieuquang18/student-data-preprocessing
   toc:
     - file: index.md
-      title: Các chương thực nghiệm
+    - title: Các chương thực nghiệm
       children:
         - file: 01_EDA_tabular.ipynb
           title: "Phần A: Phân tích Khám phá Dữ liệu Bảng"
