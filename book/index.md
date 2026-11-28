@@ -1,12 +1,9 @@
-# Đồ án Tiền xử lý Dữ liệu
+# Đồ án 2 : Tiền xử lý dữ liệu ( Data Preprocessing)
 
 **Sinh viên:** THIỀU QUANG\
 **MSSV:** 24127114
 
 **GitHub cá nhân (mã nguồn):** [thieuquang18/student-data-preprocessing](https://github.com/thieuquang18/student-data-preprocessing)
-
-**Jupyter Book công khai:** [Mở website](https://thieuquang18.github.io/student-data-preprocessing/index.html)
-
 
 ## Tổng quan
 
