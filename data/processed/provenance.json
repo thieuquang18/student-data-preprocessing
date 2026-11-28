@@ -1,0 +1,79 @@
+{
+  "generated_utc": "2026-10-21T14:10:57.000692+00:00",
+  "datasets": {
+    "tabular": {
+      "kaggle_dataset": "ahmedshahriarsakib/usa-real-estate-dataset",
+      "raw_file": "realtor-data.zip.csv",
+      "raw_sha256": "2678a7d0a1054861464d0dbdf938c133ffd3e5c5f22c8065255bab87e9af0de4",
+      "total_rows_scanned": 2226382,
+      "sample_rows": 30000,
+      "sample_columns": 12,
+      "sample_sha256": "760487c33fbaf43c080ccba23a69d532529303d20f08a28ded4ea4ab8e072c61",
+      "columns": [
+        "brokered_by",
+        "status",
+        "price",
+        "bed",
+        "bath",
+        "acre_lot",
+        "street",
+        "city",
+        "state",
+        "zip_code",
+        "house_size",
+        "prev_sold_date"
+      ],
+      "missing_rate": {
+        "brokered_by": 0.0018,
+        "status": 0.0,
+        "price": 0.00073,
+        "bed": 0.21637,
+        "bath": 0.23083,
+        "acre_lot": 0.14773,
+        "street": 0.00547,
+        "city": 0.00077,
+        "state": 0.0,
+        "zip_code": 0.00013,
+        "house_size": 0.25537,
+        "prev_sold_date": 0.33357
+      }
+    },
+    "text": {
+      "kaggle_dataset": "fawadhossaini1415/amazon-fashion-800k-user-reviews-dataset",
+      "raw_file": "amazon-fashion-800k+-user-reviews-dataset.csv",
+      "raw_sha256": "6606e1d72129696e29ad3d59de84262f5bfc3db254d77a302494830f23269d84",
+      "total_rows_scanned": 867310,
+      "sample_rows": 24000,
+      "sample_columns": 12,
+      "sample_sha256": "5e084bada780b8519e233f41b300a75b02fa56b3d63b8d0358a755a44213adbe",
+      "columns": [
+        "rating",
+        "title",
+        "text",
+        "images",
+        "asin",
+        "parent_asin",
+        "user_id",
+        "timestamp",
+        "helpful_vote",
+        "verified_purchases",
+        "target",
+        "label"
+      ],
+      "missing_rate": {
+        "rating": 0.0,
+        "title": 0.00021,
+        "text": 0.0,
+        "images": 0.0,
+        "asin": 0.0,
+        "parent_asin": 0.0,
+        "user_id": 0.0,
+        "timestamp": 0.0,
+        "helpful_vote": 0.0,
+        "verified_purchases": 0.0,
+        "target": 0.0,
+        "label": 0.0
+      }
+    }
+  }
+}

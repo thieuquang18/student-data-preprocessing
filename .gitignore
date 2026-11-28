@@ -1,0 +1,16 @@
+data/raw/
+data/processed/*
+!data/processed/provenance.json
+_build/
+book/_build/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+*.bak
+*.backup
+*.orig
+*.zip
+.pytest_cache/
+.DS_Store

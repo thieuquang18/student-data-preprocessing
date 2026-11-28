@@ -1,0 +1,29 @@
+title: Đồ án Tiền xử lý Dữ liệu Bảng và Văn bản
+author: THIỀU QUANG
+execute:
+  execute_notebooks: off
+  timeout: 7200
+repository:
+  url: https://github.com/thieuquang18/student-data-preprocessing
+  path_to_book: book
+  branch: main
+html:
+  use_repository_button: true
+  use_issues_button: false
+sphinx:
+  config:
+    copyright: "2026, THIỀU QUANG"
+    # The book contains saved notebook outputs, so interactive Thebe cells are
+    # unnecessary. Disabling sphinx_thebe also avoids duplicate global JS config.
+    extensions:
+      - sphinx_togglebutton
+      - sphinx_copybutton
+      - myst_nb
+      - jupyter_book
+      - sphinx_comments
+      - sphinx_external_toc
+      - sphinx.ext.intersphinx
+      - sphinx_design
+      - sphinx_book_theme
+    html_css_files:
+      - custom.css
