@@ -4,6 +4,7 @@ const root = process.argv[2];
 if (!root) throw new Error('Missing static HTML directory');
 const pages = ['index.html','eda-tabular/index.html','preprocessing-tabular/index.html','text-preprocessing/index.html','report/index.html'];
 const patch = String.raw`<style id="tq-inline-search-style">
+button.myst-search-bar{display:none!important}
 #tq-inline-search{position:relative;width:16rem;flex-shrink:0;font:inherit;color:inherit;z-index:50}
 #tq-inline-search input{width:100%;height:40px;box-sizing:border-box;border:1px solid #a5aabb;border-radius:9px;background:var(--myst-bg-secondary,#fff);color:var(--myst-text,#222);padding:0 12px 0 38px;outline-offset:1px;font:inherit}
 #tq-inline-search input:focus{outline:2px solid #477ed6}
@@ -30,7 +31,7 @@ const patch = String.raw`<style id="tq-inline-search-style">
     const input=document.createElement('input');input.type='search';input.placeholder='Tìm trong đồ án...';input.setAttribute('aria-label','Tìm trong Jupyter Book');input.autocomplete='off';
     const results=document.createElement('div');results.id='tq-inline-results';results.hidden=true;results.setAttribute('role','listbox');
     wrap.append(icon,input,results);
-    original.insertAdjacentElement('afterend',wrap);original.style.display='none';
+    original.insertAdjacentElement('afterend',wrap);
     let matches=[];
     async function load(){
       if(records)return records;
@@ -80,6 +81,37 @@ const patch = String.raw`<style id="tq-inline-search-style">
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
   window.addEventListener('load',init);
   setTimeout(init,500);
+  setTimeout(init,1500);
+
+  function watchHeader(){
+    if(!document.body)return;
+
+    const observer=new MutationObserver(()=>{
+      if(
+        document.querySelector('button.myst-search-bar') &&
+        !document.getElementById('tq-inline-search')
+      ){
+        init();
+      }
+    });
+
+    observer.observe(document.body,{
+      childList:true,
+      subtree:true
+    });
+
+    init();
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener(
+      'DOMContentLoaded',
+      watchHeader,
+      {once:true}
+    );
+  }else{
+    watchHeader();
+  }
 })();
 </script>`;
 for (const relative of pages){
