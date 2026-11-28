@@ -1,4 +1,4 @@
-﻿const fs = require('node:fs');
+const fs = require('node:fs');
 const path = require('node:path');
 
 const root = process.argv[2];
@@ -45,33 +45,45 @@ const patch = `<script id="myst-static-pages-navigation">
     }
   };
 
+  const openedButtons = new WeakSet();
+
   const forceSidebarOpen = () => {
-    const detailsList = document.querySelectorAll(
-      'aside details, nav details, .sidebar details, .bd-sidebar details'
-    );
+    const target = 'Các chương thực nghiệm';
 
-    detailsList.forEach((details) => {
-      details.open = true;
-
-      const summary = details.querySelector('summary');
-      if (summary && !summary.dataset.keepOpenBound) {
-        summary.dataset.keepOpenBound = '1';
-        summary.addEventListener('click', (event) => {
-          event.preventDefault();
-          details.open = true;
-        });
+    // Chi mo details cua nhom muc luc
+    document.querySelectorAll('aside details').forEach((details) => {
+      if ((details.textContent || '').includes(target)) {
+        details.open = true;
       }
     });
 
-    const possibleButtons = document.querySelectorAll(
-      'aside button[aria-expanded="false"], nav button[aria-expanded="false"], .sidebar button[aria-expanded="false"], .bd-sidebar button[aria-expanded="false"]'
+    // Khong tu dong bam nut Search hay cac nut khac
+    const buttons = document.querySelectorAll(
+      'button[aria-expanded="false"]'
     );
 
-    possibleButtons.forEach((btn) => {
-      try {
-        btn.click();
-      } catch (_) {}
-    });
+    for (const btn of buttons) {
+      const own = [
+        btn.textContent || '',
+        btn.getAttribute('aria-label') || '',
+        btn.getAttribute('title') || ''
+      ].join(' ').trim();
+
+      const parent = (btn.parentElement?.textContent || '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (
+        own.includes(target) ||
+        (parent.includes(target) && parent.length < 100)
+      ) {
+        if (!openedButtons.has(btn)) {
+          openedButtons.add(btn);
+          btn.click();
+        }
+        break;
+      }
+    }
   };
 
   const scrollCurrentIntoView = () => {
@@ -135,6 +147,7 @@ const patch = `<script id="myst-static-pages-navigation">
     requestAnimationFrame(enhanceSidebar);
     setTimeout(enhanceSidebar, 100);
     setTimeout(enhanceSidebar, 400);
+    setTimeout(enhanceSidebar, 1200);
   };
 
   document.addEventListener('DOMContentLoaded', run);
@@ -143,24 +156,8 @@ const patch = `<script id="myst-static-pages-navigation">
   window.addEventListener('hashchange', run);
   window.addEventListener('popstate', run);
 
-  const observer = new MutationObserver(() => {
-    enhanceSidebar();
-  });
+  // Khong theo doi va bam nut lien tuc.
 
-  const startObserve = () => {
-    if (document.body) {
-      observer.observe(document.body, {
-        childList: true,
-        subtree: true
-      });
-    }
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startObserve, { once: true });
-  } else {
-    startObserve();
-  }
 })();
 </script>
 
