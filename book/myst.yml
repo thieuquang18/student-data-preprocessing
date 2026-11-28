@@ -10,11 +10,11 @@ project:
       title: Các chương thực nghiệm
       children:
         - file: 01_EDA_tabular.ipynb
-          title: Phần A: Phân tích Khám phá Dữ liệu Bảng
+          title: "Phần A: Phân tích Khám phá Dữ liệu Bảng"
         - file: 02_preprocessing_tabular.ipynb
-          title: Phần A: Tiền xử lý Dữ liệu Bảng và Đánh giá Định lượng
+          title: "Phần A: Tiền xử lý Dữ liệu Bảng và Đánh giá Định lượng"
         - file: 03_text_preprocessing.ipynb
-          title: Phần B: Tiền xử lý Dữ liệu Văn bản
+          title: "Phần B: Tiền xử lý Dữ liệu Văn bản"
         - file: report.md
           title: Báo cáo Tổng hợp và Thảo luận
 
