@@ -35,16 +35,65 @@ const patch = `<script id="myst-static-pages-navigation">
       .replace(/^\\/+|\\/+$/g, '');
   };
 
-  // Chuan hoa URL trang chu truoc khi MyST khoi tao
-  if (location.pathname === base + '/index.html') {
-    history.replaceState(
-      history.state,
-      '',
-      base + '/' + location.search + location.hash
-    );
-  }
+  const normalizeHome = () => {
+    if (location.pathname === base + '/index.html') {
+      history.replaceState(
+        history.state,
+        '',
+        base + '/' + location.search + location.hash
+      );
+    }
+  };
 
-  // Mo cac chuong bang trang HTML tinh
+  const forceSidebarOpen = () => {
+    const detailsList = document.querySelectorAll(
+      'aside details, nav details, .sidebar details, .bd-sidebar details'
+    );
+
+    detailsList.forEach((details) => {
+      details.open = true;
+
+      const summary = details.querySelector('summary');
+      if (summary && !summary.dataset.keepOpenBound) {
+        summary.dataset.keepOpenBound = '1';
+        summary.addEventListener('click', (event) => {
+          event.preventDefault();
+          details.open = true;
+        });
+      }
+    });
+
+    const possibleButtons = document.querySelectorAll(
+      'aside button[aria-expanded="false"], nav button[aria-expanded="false"], .sidebar button[aria-expanded="false"], .bd-sidebar button[aria-expanded="false"]'
+    );
+
+    possibleButtons.forEach((btn) => {
+      try {
+        btn.click();
+      } catch (_) {}
+    });
+  };
+
+  const scrollCurrentIntoView = () => {
+    const current = document.querySelector(
+      'a[aria-current="page"], .current > a, a.current, .active > a, a.active'
+    );
+
+    if (current) {
+      current.scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest'
+      });
+    }
+  };
+
+  const enhanceSidebar = () => {
+    forceSidebarOpen();
+    scrollCurrentIntoView();
+  };
+
+  normalizeHome();
+
   document.addEventListener('click', (event) => {
     if (
       event.defaultPrevented ||
@@ -69,10 +118,7 @@ const patch = `<script id="myst-static-pages-navigation">
     const route = routeFor(url.pathname);
     if (route === null || !paths.has(route)) return;
 
-    if (
-      route === routeFor(location.pathname) &&
-      url.hash
-    ) return;
+    if (route === routeFor(location.pathname) && url.hash) return;
 
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -83,8 +129,57 @@ const patch = `<script id="myst-static-pages-navigation">
       url.search + url.hash
     );
   }, true);
+
+  const run = () => {
+    enhanceSidebar();
+    requestAnimationFrame(enhanceSidebar);
+    setTimeout(enhanceSidebar, 100);
+    setTimeout(enhanceSidebar, 400);
+  };
+
+  document.addEventListener('DOMContentLoaded', run);
+  window.addEventListener('load', run);
+  window.addEventListener('pageshow', run);
+  window.addEventListener('hashchange', run);
+  window.addEventListener('popstate', run);
+
+  const observer = new MutationObserver(() => {
+    enhanceSidebar();
+  });
+
+  const startObserve = () => {
+    if (document.body) {
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startObserve, { once: true });
+  } else {
+    startObserve();
+  }
 })();
-</script>`;
+</script>
+
+<style id="myst-static-pages-navigation-style">
+aside details,
+nav details,
+.sidebar details,
+.bd-sidebar details {
+  open: true;
+}
+
+a[aria-current="page"],
+.current > a,
+a.current,
+.active > a,
+a.active {
+  scroll-margin-top: 80px;
+}
+</style>`;
 
 for (const relative of pages) {
   const file = path.join(root, relative);
@@ -95,14 +190,17 @@ for (const relative of pages) {
 
   let html = fs.readFileSync(file, 'utf8');
 
-  if (!html.includes('id="myst-static-pages-navigation"')) {
-    if (!html.includes('<head>')) {
-      throw Error('Missing HTML head: ' + relative);
-    }
+  html = html.replace(
+    /<script id="myst-static-pages-navigation">[\s\S]*?<\/style>/,
+    ''
+  );
 
-    html = html.replace('<head>', '<head>' + patch);
-    fs.writeFileSync(file, html, 'utf8');
+  if (!html.includes('<head>')) {
+    throw Error('Missing HTML head: ' + relative);
   }
+
+  html = html.replace('<head>', '<head>' + patch);
+  fs.writeFileSync(file, html, 'utf8');
 
   console.log('PASS:', relative);
 }
