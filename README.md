@@ -1,7 +1,7 @@
 # Đồ án 2 Tiền xử lý dữ liệu
 
 ## 📖 Jupyter Book trực tuyến
-
+LInk : (https://thieuquang18.github.io/student-data-preprocessing/)**
 **[🌐 XEM JUPYTER BOOK TRÊN GITHUB PAGES](https://thieuquang18.github.io/student-data-preprocessing/)**
 
 Đồ án được xây dựng bằng **Jupyter Book + MyST Markdown (MyST-NB)**, kết hợp notebook Python, báo cáo, bảng số liệu và biểu đồ thực nghiệm.
