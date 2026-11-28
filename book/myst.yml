@@ -12,7 +12,7 @@ project:
         - file: 01_EDA_tabular.ipynb
         - file: 02_preprocessing_tabular.ipynb
         - file: 03_text_preprocessing.ipynb
-    - file: report.md
+        - file: report.md
 
 site:
   template: book-theme
