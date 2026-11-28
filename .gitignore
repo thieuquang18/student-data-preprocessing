@@ -14,3 +14,5 @@ __pycache__/
 *.zip
 .pytest_cache/
 .DS_Store
+
+.vscode/
