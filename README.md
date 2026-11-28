@@ -1,5 +1,21 @@
 # Đồ án 2 Tiền xử lý dữ liệu
 
+## 📖 Jupyter Book trực tuyến
+
+**[🌐 XEM JUPYTER BOOK TRÊN GITHUB PAGES](https://thieuquang18.github.io/student-data-preprocessing/)**
+
+Đồ án được xây dựng bằng **Jupyter Book + MyST Markdown (MyST-NB)**, kết hợp notebook Python, báo cáo, bảng số liệu và biểu đồ thực nghiệm.
+
+| Nội dung | Liên kết |
+| --- | --- |
+| Trang chủ | [Mở Jupyter Book](https://thieuquang18.github.io/student-data-preprocessing/) |
+| EDA dữ liệu bảng | [Chương 1](https://thieuquang18.github.io/student-data-preprocessing/01_EDA_tabular.html) |
+| Tiền xử lý dữ liệu bảng | [Chương 2](https://thieuquang18.github.io/student-data-preprocessing/02_preprocessing_tabular.html) |
+| Tiền xử lý văn bản | [Chương 3](https://thieuquang18.github.io/student-data-preprocessing/03_text_preprocessing.html) |
+| Báo cáo tổng hợp | [Đọc báo cáo](https://thieuquang18.github.io/student-data-preprocessing/report.html) |
+
+Website được build và triển khai tự động bằng GitHub Actions khi cập nhật nhánh `main`.
+
 **MSSV:** 24127114    **Họ và tên:** THIỀU QUANG.
 
 **Lựa chọn:** Phần A — dữ liệu bảng (*USA Real Estate Dataset*); Phần B — dữ liệu văn bản (*Amazon Fashion User Reviews*). Tất cả dữ liệu gốc đều tải từ Kaggle. Không tự tạo bản ghi giả để thay thế dữ liệu thật; chỉ tạo **mặt nạ giá trị thiếu nhân tạo 10%** theo đúng yêu cầu thí nghiệm điền khuyết của đề.
