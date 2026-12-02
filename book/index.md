@@ -23,3 +23,8 @@ Các notebook tính toán và xuất kết quả trực tiếp từ dữ liệu.
 ## Nguồn dữ liệu
 
 **Nguồn dữ liệu:** [USA Real Estate](https://www.kaggle.com/datasets/ahmedshahriarsakib/usa-real-estate-dataset), [Amazon Fashion reviews](https://www.kaggle.com/datasets/fawadhossaini1415/amazon-fashion-800k-user-reviews-dataset), và [McAuley Lab](https://amazon-reviews-2023.github.io/main.html).
+
+## Đề bài đồ án
+
+[Đề bài chính thức - Đồ án 2: Tiền xử lý dữ liệu](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/)
+
